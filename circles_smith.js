@@ -7,7 +7,7 @@ function generate_x(r){
 
     return (r/(r+1))* px_raio + x_center;
 
-}
+} 
 
 function generate_r(b){
 

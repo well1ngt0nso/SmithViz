@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ─────────── */
 
     var ids_points = []; //neurônios
+    
     // O "banco" de dados na memória do navegador (Array de objetos)
     let listaDePontos = [
         {
@@ -34,6 +35,63 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 ];
+    const seletor = document.getElementById('seletor');
+
+    /*  
+     seletor
+     */
+    seletor.addEventListener('change', () => {
+        
+        //var value = seletor.value;
+        var text = seletor.options[seletor.selectedIndex].text;
+
+        var R_camp = document.getElementById('resistencia4'); 
+        var X_camp = document.getElementById('reatancia4');
+        console.log(text);
+        var ponto = pegarPontoPorNome(text, listaDePontos);
+        
+        R_camp.value = ponto.re;
+        X_camp.value = ponto.im;
+
+        //alert(text )
+
+        const seletor_cor = document.getElementById('seletor_cor');
+        seletor_cor.value = ponto.especificacoes.cor;
+
+
+       
+    }); 
+
+
+
+        /*  
+     seletor cor
+     */
+
+    seletor_cor.addEventListener('change', () => {
+        const seletor_cor = document.getElementById('seletor_cor');
+        
+        var cor = seletor_cor.value;
+        var text = seletor.options[seletor.selectedIndex].text;
+
+        //var R_camp = document.getElementById('resistencia4'); 
+       // var X_camp = document.getElementById('reatancia4');
+       // console.log(text);
+        var ponto = pegarPontoPorNome(text, listaDePontos);
+        
+        ponto.especificacoes.cor = cor;
+        const element = document.getElementById(ponto.id);
+        element.setAttribute("stroke", cor)
+
+
+        //alert(cor)
+
+
+       
+    }); 
+
+
+
 
 
 // 1. Adicionando um ponto novo criado pelo usuário
@@ -64,11 +122,27 @@ apagarPonto(ultimoPonto.id, listaDePontos);
        //  ─────────── 
         //const entradas = parseInt(entradasInp.value, 10) || 0;
         //const saidas   = parseInt(saidasInp.value,   10) || 0;
+        const nome1 = document.getElementById('nome');
+
+        var text =nome1.value;
+
         const ZR2_= parseInt(ZR2.value, 10) || 0;
         const ZC2_= parseInt(ZC2.value, 10) || 0;
         const ZR0_= parseInt(ZR0.value, 10) || 0;
+        
+        var opt = document.createElement('option');
+        var seletor = document.getElementById('seletor');
+        var nome = document.getElementById('nome');
+        opt.value = 1;
+        opt.innerHTML = nome.value;
+        seletor.appendChild(opt);
 
-        plot_point("zt", ZR2_, ZC2_, ZR0_, ids_points, svg, "gray", listaDePontos);
+        plot_point(text, ZR2_, ZC2_, ZR0_, ids_points, svg, "gray", listaDePontos);
+
+
+        generateCircle3(generate_x(ZR2_/50),  340, generate_r(ZR2_/50),  "green", ids_points, svg);
+        var point6 =  point_initial_arc(ZC2_, 50);
+        generate_arcle2(point6.re*px_raio +x_center,  point6.im * px_raio +y_center, px_raio + x_center, y_center, generate_p(ZC2_/50 ), "green",ids_points, 0, svg )
        
     }); 
 /*
@@ -177,6 +251,12 @@ function desenharRede(svg, svgNS) {
 
     }
     plot_circles_r();
+    
+
+    var teste  = document.getElementById('ec-1');
+     teste.onmouseenter = function(){
+     console.log("centro");
+  };
 
     function plot_circles_x(){
     

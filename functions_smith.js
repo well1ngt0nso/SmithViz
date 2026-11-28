@@ -30,6 +30,22 @@ function pegarPontoPorId(idDesejado, lista) {
 }
 
 
+
+function pegarPontoPorNome(nomeDesejado, lista) {
+    // O .find() varre a lista e acha exatamente o objeto com aquele ID
+    let pontoEncontrado = lista.find(p => p.name === nomeDesejado);
+    
+    if (pontoEncontrado) {
+        console.log("Encontrou o ponto:", pontoEncontrado);
+        console.log("Características:", pontoEncontrado.especificacoes);
+        return pontoEncontrado;
+    } else {
+        console.log("Ponto não encontrado.");
+    }
+}
+
+
+
 function apagarPonto(idParaApagar, lista) {
     // O .filter() cria uma nova lista mantendo apenas os pontos que NÃO têm esse ID
     listaDePontos = lista.filter(p => p.id !== idParaApagar);
@@ -37,7 +53,7 @@ function apagarPonto(idParaApagar, lista) {
     console.log("Ponto apagado. Lista atualizada:", listaDePontos);
 }
 
-
+ 
 
 
 
@@ -61,8 +77,9 @@ function plot_point(name_, R, X, Z_0, ids_, svg_, cor, lista){
 
         console.log(a);
 
-        var id_ = generateCircle(a.re*px_raio +x_center, a.im * px_raio +y_center, 5, cor, ids_, svg_, 1); 
+        var id_ = generateCircle(a.re*px_raio +x_center, a.im * px_raio +y_center, 5, cor, ids_, svg_, 1, "/teste"); 
         adicionarPonto(id_, name_, R, X, math.re(zl), math.im(zl), { cor: cor, ativo: "true", raio: 2 }, lista);
+        
         
 
         return a;

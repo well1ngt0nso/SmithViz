@@ -29,35 +29,106 @@
             &mdash; Nikola Tesla , <cite>Em seus estudos...</cite>  </figcaption>
     </figure>
 
-
+    
     <div id="generate">
           <div id="network-wrapper"></div>
+
+          <div id="config1">
+
+                  <!-- Campo que controla quantas camadas haverá -->
+                  <label class="labelcenter" for="layer">LINHA</label>
+                  <p>Z0: </p>
+                  <input class="parametros" id="resistencia1"  type="number" placeholder="Parte Real" value="50" max="10">
+                  <p>&nbsp;&nbsp;&nbsp;+j</p>
+                  <input class="parametros" id="reatancia1"  type="number" placeholder="Prte ima" value="0" max="10">
+
+
+                  <!-- Aqui dentro surgirão os inputs de cada camada -->
+                  <div id="layers-wrapper1"></div>
+
+                  <button class="btn-gerar" >Setar Linha</button>
+      </div>
+          <div id="config2">
+
+                  <!-- Campo que controla quantas camadas haverá -->
+                  <label class="labelcenter" for="layer"> NOVO PONTO</label>
+                  <p>Zn: </p>
+                  <input style="margin-right: 40%;" class="parametros" id="nome"  type="text" placeholder="Nome"> <p>         </p>
+                   
+                  <p>Val: </p>  
+          
+                  <input class="parametros" id="resistencia2"  type="number" placeholder="Parte Real" value="" max="10">
+                  <p> &nbsp;&nbsp;&nbsp;+j</p>
+                  <input class="parametros" id="reatancia2"  type="number" placeholder="Prte ima" value="" max="10">
+
+
+                  <!-- Aqui dentro surgirão os inputs de cada camada -->
+                  <div id="layers-wrapper4"></div>
+
+                  <button class="btn-gerar" id="btn-gerar">Adcionar Ponto</button>
+      </div>
 
           <div id="config">
 
                   <!-- Campo que controla quantas camadas haverá -->
-                  <label id="layer">IMPEDÂNCIAS</label>
-                  <p>Z0: </p>
-                  <input class="parametros" id="resistencia1"  type="number" placeholder="Parte Real" value="50" max="10">
-                  <p>+j</p>
-                  <input class="parametros" id="reatancia1"  type="number" placeholder="Prte ima" value="0" max="10">
+                  <label class="labelcenter" for="layer"> CONF. IMPEDÂNCIAS</label>
+                  
+                  <select id="seletor" name="languages" id="lang">
+                  <option value="novo_ponto" disabled selected>Selecione Ponto</option>
+                  <!-- <option value="novo_ponto">Select 4</option> -->
 
-                  <p>ZA: </p>
-                  <input class="parametros" id="resistencia2"  type="number" placeholder="Parte Real"  max="10">
-                  <p>+j</p>
-                  <input class="parametros" id="reatancia2"  type="number" placeholder="Prte ima" max="10">
+     
+                  </select>
+                  <p>Val: </p>  
+                  <input class="parametros" id="resistencia4" value="" type="number" placeholder="Parte Real"  max="10">
+                  <p> &nbsp;&nbsp;&nbsp;+j</p>  
+                  <input class="parametros" id="reatancia4"  type="number" placeholder="Prte ima" max="10">
 
-                  <p>ZB: </p>
-                  <input class="parametros" id="resistencia3"  type="number" placeholder="Parte real"  max="10">
-                  <p>+j</p>
-                  <input class="parametros" id="reatancia3"  type="number" placeholder="Prte ima" max="10">
+                  <br/>
+                  
+                   <input
+                      style="margin-left: 0px;"
+                      type="checkbox"
+                      id="desenhar"
+                      name="interesse"
+                      value="codificação" />
+                      <label class="coding"> DESENHAR</label
+                    >
+                    <input
+                      type="checkbox"
+                      id="rotulo"
+                      name="interesse"
+                      value="codificação" />
+                      <label class="coding"> RÓTULO</label
+                    >
+                    <input
+                      type="checkbox"
+                      id="lguia"
+                      name="lguia"
+                      value="codificação" />
+                      <label class="coding">LIN. GUIA</label
+                    >
+                    <input
+                      type="checkbox"
+                      id="admitancia"
+                      name="admitancia"
+                      value="codificação" />
+                      <label class="coding">Yn</label
+                    >
+                    <br/>
 
 
 
-                  <!-- Aqui dentro surgirão os inputs de cada camada -->
-                  <div id="layers-wrapper"></div>
-
-                  <button id="btn-gerar">Adicionar Ponto</button>
+                    <label class="coding"> &nbsp;COR: &nbsp; </label
+                    >
+                    <input
+                    style="margin: 2px;"
+                      type="color"
+                      id="seletor_cor"
+                      name="interesse"
+                      value="#ff0000" />
+                
+                  <button class="btn-gerar"  id="btn-conf">Configurar</button>
       </div>
 </div>
 

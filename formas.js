@@ -27,15 +27,52 @@ function generateCircle2(cx, cy, r, con, point, svg_) {
 
 }
 
+ 
 
-// ===========  FUNC CÍRCULOS ===========
 
-function generateCircle(cx, cy, r, con, point, svg_, espessura = 0.5) {
+function generateCircle3(cx, cy, r, con, point, svg_, espessura = 0.5, n = "") {
     // 1) Cria o elemento
     const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
 
     // 2) Dá um id (pode gerar automático se quiser)
-    const id = `ec-${point.length}`; // gera automático 
+    const id = `ec-${point.length}${n}`; // gera automático 
+    circle.setAttribute("id", id);
+
+    // 3) Atributos visuais — valores dentro do tamanho do SVG
+    circle.setAttribute("cx", cx); // centro X
+    circle.setAttribute("cy", cy); // centro Y
+    circle.setAttribute("r", r); // raio
+    circle.setAttribute("fill", "none");
+    circle.setAttribute("stroke", con); // contorno para ficar evidente
+    circle.setAttribute("stroke-width", espessura);
+    circle.setAttribute("stroke-dasharray", "4 4 4 4"); // contorno para ficar evidente  
+
+    // 4) ADICIONA AO LOCAL CORRETO (Compatível com antes e depois do svg-pan-zoom)
+    const viewport = svg_.querySelector('.svg-pan-zoom_viewport');
+    
+    if (viewport) {
+        // Se o svg-pan-zoom já foi inicializado (ex: cliques posteriores), 
+        // joga direto no grupo que se movimenta.
+        viewport.appendChild(circle);
+    } else {
+        // Se ainda está rodando antes do svg-pan-zoom, joga no SVG raiz.
+        // A biblioteca vai absorver tudo isso automaticamente quando iniciar.
+        svg_.appendChild(circle);
+    }
+
+    // 5) Guarda o id
+    point.push(id);
+    return id;
+}
+
+// ===========  FUNC CÍRCULOS ===========
+
+function generateCircle(cx, cy, r, con, point, svg_, espessura = 0.5, n = "") {
+    // 1) Cria o elemento
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+
+    // 2) Dá um id (pode gerar automático se quiser)
+    const id = `ec-${point.length}${n}`; // gera automático 
     circle.setAttribute("id", id);
 
     // 3) Atributos visuais — valores dentro do tamanho do SVG
@@ -117,7 +154,7 @@ function generatePolygon(cx, cy, point, svg_) {
 
     // Transformando em string "x1,y1 x2,y2 x3,y3 x4,y4"
     const pointsStr = points.map(p => p.join(",")).join(" ");
-    polygon.setAttribute("points", pointsStr);
+    polygon.setAttribute("p  circle.oints", pointsStr);
 
     polygon.setAttribute("fill", "none");
     polygon.setAttribute("stroke", "blue");
@@ -180,6 +217,48 @@ function generate_arcle(cx, cy, cx2, cy2,  p, cor, ids_, inverter, svg_) {
 
     // 4) Adiciona ao SVG
     svg_.appendChild(path);
+
+    // 5) Guarda o id
+    ids_.push(id);
+
+}
+
+// ===========  FUNC ARC 2 ===========
+
+function generate_arcle2(cx, cy, cx2, cy2,  p, cor, ids_, inverter, svg_) {
+    // 1) Cria o elemento
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+
+    // 2) Dá um id (pode gerar automático se quiser)
+    const id = `ec-${ids_.length}`; // gera automático 
+    path.setAttribute("id", id);
+
+    // 3) Atributos visuais — valores dentro do tamanho do SVG
+    //path.setAttribute( "d",`M  550 0 A ${generate_p(1)} ${generate_p(1)} 0 0 0 950 400` );
+    path.setAttribute( "d",`M  ${cx}  ${cy} A ${p} ${p} 0 0 ${inverter} ${cx2} ${cy2}` );
+
+    //path.setAttribute("stroke-dasharray", "150 40.32"); // contorno para ficar evidente  
+
+    path.setAttribute("fill", "none");  
+    path.setAttribute("stroke", cor);
+    path.setAttribute("stroke-width", 0.5);
+    path.setAttribute("stroke-dasharray", "4 4 4 4"); // contorno para ficar evidente  
+
+    
+
+    
+     // 4) ADICIONA AO LOCAL CORRETO (Compatível com antes e depois do svg-pan-zoom)
+    const viewport = svg_.querySelector('.svg-pan-zoom_viewport');
+    
+    if (viewport) {
+        // Se o svg-pan-zoom já foi inicializado (ex: cliques posteriores), 
+        // joga direto no grupo que se movimenta.
+        viewport.appendChild(path);
+    } else {
+        // Se ainda está rodando antes do svg-pan-zoom, joga no SVG raiz.
+        // A biblioteca vai absorver tudo isso automaticamente quando iniciar.
+        svg_.appendChild(path);
+    }
 
     // 5) Guarda o id
     ids_.push(id);
