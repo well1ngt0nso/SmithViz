@@ -78,11 +78,10 @@ html, body {
 	height: auto;
 	border: 1px solid hsl(0, 0%, 41%, 0.3);
 	border-radius: 5px;
-	position: absolute;
 	top: 260px;
 	right: 20px;
 	padding: 10px;
-		font-size: 0px;
+	font-size: 0px;
 
 }
 
@@ -94,27 +93,41 @@ html, body {
 	height: auto;
 	border: 1px solid hsl(0, 0%, 41%, 0.3);
 	border-radius: 5px;
-	position: absolute;
-	top: 5px;
-	right: 20px;
 	padding: 10px;
 	font-size: 0px;
 }
 
 
+#conf-master {
+  position: absolute;
+  top: 5px;
+  right: 20px;
+  width: auto;
+  height: auto;
+  /*border: 1px solid hsl(0, 0%, 41%, 0.3);*/
+}
 #config2 {
 	
 	width: 300px;
 	height: auto;
 	border: 1px solid hsl(0, 0%, 41%, 0.3);
 	border-radius: 5px;
-	position: absolute;
+	
 	top: 119px;
 	right: 20px;
 	padding: 10px;
-		font-size: 0px;
+    font-size: 0px;
 
 }
+
+
+.conf_geral{
+
+	margin-bottom: 5px;
+
+}
+
+
 
 p{
   
@@ -151,3 +164,4 @@ svg * {
   margin-bottom: 5px;
   font-size: 16px;
 }
+
